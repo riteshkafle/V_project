@@ -1,0 +1,17 @@
+.env
+__pycache__/
+*.pyc
+.venv/
+*.mp4
+*.webm
+*.wav
+*.mp3
+*.avi
+*.mov
+.DS_Store
+.claude/
+python-clients/
+/tmp/
+*.egg-info/
+dist/
+build/

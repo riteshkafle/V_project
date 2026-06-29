@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Video Gen — Dashboard</title>
+  <link rel="stylesheet" href="/static/css/style.css?v=7">
+</head>
+<body>
+
+<!-- ── Sidebar ──────────────────────────────────────────── -->
+<nav class="sidebar">
+  <div class="logo">A</div>
+  <div class="sidebar-icon active" title="Dashboard">
+    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+  </div>
+  <div class="sidebar-icon" title="Projects">
+    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/></svg>
+  </div>
+  <div class="sidebar-icon" id="social-sidebar-btn" title="Social Connections">
+    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg>
+  </div>
+  <div class="sidebar-icon" title="Settings">
+    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+  </div>
+  <div class="sidebar-spacer"></div>
+  <div class="sidebar-icon" title="Help">
+    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"/><circle cx="12" cy="17" r=".5"/></svg>
+  </div>
+</nav>
+
+<!-- ── Main ─────────────────────────────────────────────── -->
+<div class="main">
+
+  <!-- Top bar -->
+  <header class="topbar">
+    <div class="notification-dot">
+      <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+    </div>
+    <div class="topbar-credits">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+      <span>70</span>
+    </div>
+    <button class="topbar-btn">Add more credits</button>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-watermark">AIGen</div>
+    <div class="hero-content">
+
+      <!-- YouTube URL input -->
+      <div class="input-group">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg>
+        <input id="yt-input" type="text" placeholder="Drop a YouTube link">
+      </div>
+
+      <!-- Upload / Google Drive -->
+      <div class="action-row">
+        <button id="upload-btn" class="action-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          Upload
+        </button>
+        <button class="action-link">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L4.5 20.29l.71.71L12 18l6.79 3 .71-.71z" opacity=".6"/></svg>
+          Google Drive
+        </button>
+      </div>
+
+      <!-- CTA -->
+      <button id="cta-btn" class="cta-btn">Get clips in 1 click</button>
+    </div>
+
+    <!-- Features row -->
+    <div class="features">
+      <div class="feature-item" data-feature="long-to-shorts">
+        <div class="feature-circle">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" style="color:var(--accent)"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        </div>
+        <span class="feature-label">Long to shorts</span>
+      </div>
+      <div class="feature-item" data-feature="ai-captions">
+        <div class="feature-circle">
+          <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="color:#4da6ff"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M7 15h2M11 15h6"/></svg>
+        </div>
+        <span class="feature-label">AI Captions</span>
+      </div>
+      <div class="feature-item" data-feature="video-editor">
+        <div class="feature-circle">
+          <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="color:#4da6ff"><rect x="2" y="2" width="20" height="20" rx="2"/><path d="M10 9l5 3-5 3z"/></svg>
+        </div>
+        <span class="feature-label">Video editor</span>
+        <span class="feature-badge">New</span>
+      </div>
+      <div class="feature-item" data-feature="enhance-speech">
+        <div class="feature-circle">
+          <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="color:#4da6ff"><rect x="4" y="8" width="2" height="8"/><rect x="8" y="5" width="2" height="14"/><rect x="12" y="3" width="2" height="18"/><rect x="16" y="6" width="2" height="12"/><rect x="20" y="9" width="2" height="6"/></svg>
+        </div>
+        <span class="feature-label">Enhance speech</span>
+      </div>
+      <div class="feature-item" data-feature="ai-reframe">
+        <div class="feature-circle">
+          <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="color:#4da6ff"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M9 21h6"/></svg>
+        </div>
+        <span class="feature-label">AI Reframe</span>
+      </div>
+      <div class="feature-item" data-feature="ai-broll">
+        <div class="feature-circle">
+          <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="color:#4da6ff"><rect x="2" y="2" width="20" height="20" rx="2"/><path d="M2 12h20M12 2v20"/></svg>
+        </div>
+        <span class="feature-label">AI B-Roll</span>
+      </div>
+      <div class="feature-item" data-feature="ai-hook">
+        <div class="feature-circle">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" style="color:#ffb020"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z"/></svg>
+        </div>
+        <span class="feature-label">AI hook</span>
+      </div>
+      <div class="feature-item" data-feature="upscale">
+        <div class="feature-circle">
+          <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="color:#6ee06e"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4.5L6 21l1.5-7.5L2 9h7z"/></svg>
+        </div>
+        <span class="feature-label">Upscale</span>
+        <span class="feature-badge">New</span>
+      </div>
+      <div class="feature-item" data-feature="script-to-video">
+        <div class="feature-circle">
+          <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="color:#4da6ff"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        </div>
+        <span class="feature-label">Script to video</span>
+        <span class="feature-badge">New</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section class="projects">
+    <div class="projects-header">
+      <div class="projects-tabs">
+        <button class="projects-tab active">All projects (<span id="project-count">0</span>)</button>
+        <button class="projects-tab">Saved projects (0)</button>
+      </div>
+      <div class="projects-meta">
+        <span>0 GB / 100 GB</span>
+        <div class="toggle-pill"><div class="toggle-dot"></div> Auto-save</div>
+        <div class="toggle-pill"><div class="toggle-dot"></div> Auto-import <span style="background:var(--bg-hover);padding:1px 6px;border-radius:4px;font-size:10px;margin-left:2px">Beta</span></div>
+      </div>
+    </div>
+    <div class="projects-grid" id="projects-grid"></div>
+  </section>
+
+</div>
+
+<!-- ── Upload modal ─────────────────────────────────────── -->
+<div class="upload-modal" id="upload-modal">
+  <div class="upload-box" id="upload-box">
+    <!-- Drop zone (default state) -->
+    <div id="upload-drop-state">
+      <svg width="48" height="48" fill="none" stroke="var(--text-muted)" stroke-width="1.5" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+      <p>Drag & drop your video here</p>
+      <p style="font-size:12px;color:var(--text-muted)">MP4, MOV, AVI, MKV, WebM &middot; Max 100 GB</p>
+      <br>
+      <label class="upload-choose">
+        Choose File
+        <input type="file" id="file-input" accept=".mp4,.mov,.avi,.mkv,.webm,video/*">
+      </label>
+    </div>
+    <!-- Upload progress (during upload) -->
+    <div id="upload-progress-state" style="display:none">
+      <div class="upload-file-info">
+        <svg width="24" height="24" fill="none" stroke="var(--accent)" stroke-width="2" viewBox="0 0 24 24"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+        <div>
+          <div id="upload-file-name" style="font-weight:500"></div>
+          <div id="upload-file-size" style="font-size:12px;color:var(--text-muted)"></div>
+        </div>
+      </div>
+      <div class="upload-bar-wrap">
+        <div class="upload-bar" id="upload-bar"></div>
+      </div>
+      <div class="upload-stats">
+        <span id="upload-percent">0%</span>
+        <span id="upload-speed"></span>
+        <span id="upload-eta"></span>
+      </div>
+      <button class="upload-cancel-btn" id="upload-cancel-btn">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── Progress overlay ─────────────────────────────────── -->
+<div class="progress-overlay" id="progress-overlay">
+  <div class="progress-spinner"></div>
+  <div class="progress-text" id="progress-text">Processing...</div>
+  <div class="progress-stage" id="progress-stage"></div>
+</div>
+
+<!-- ── Feature modal ─────────────────────────────────────── -->
+<div class="feature-modal" id="feature-modal">
+  <div class="feature-modal-content">
+    <button class="feature-modal-close" id="feature-modal-close">&times;</button>
+    <h2 class="feature-modal-title" id="feature-modal-title"></h2>
+    <p class="feature-modal-desc" id="feature-modal-desc"></p>
+
+    <!-- Video input (all features except script-to-video) -->
+    <div id="feature-input-video">
+      <div class="input-group" style="margin-bottom:0">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg>
+        <input id="feature-yt-input" type="text" placeholder="Drop a YouTube link">
+      </div>
+      <div class="action-row">
+        <button id="feature-upload-btn" class="action-link">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          Upload
+        </button>
+        <button class="action-link">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L4.5 20.29l.71.71L12 18l6.79 3 .71-.71z" opacity=".6"/></svg>
+          Google Drive
+        </button>
+      </div>
+      <input type="file" id="feature-file-input" accept=".mp4,.mov,.avi,.mkv,.webm,video/*" style="display:none">
+    </div>
+
+    <!-- Text + image input (script-to-video) -->
+    <div id="feature-input-text" style="display:none">
+      <textarea id="feature-script-input" rows="6" placeholder="Write your script here..."></textarea>
+
+      <div class="stv-upload-section">
+        <div class="stv-upload-label">Upload Images<span style="color:#f44">*</span></div>
+
+        <!-- Preview / drop zone -->
+        <div class="stv-upload-zone" id="stv-upload-zone">
+          <div id="stv-drop-state">
+            <svg width="40" height="40" fill="none" stroke="var(--text-muted)" stroke-width="1.5" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            <p>Drag &amp; drop images here</p>
+          </div>
+          <img id="stv-preview-main" class="stv-preview-main" style="display:none" alt="">
+        </div>
+
+        <!-- File info bar -->
+        <div class="stv-file-bar">
+          <div>
+            <div class="stv-file-name" id="stv-file-count">No images selected</div>
+            <div class="stv-file-types">jpg, jpeg, png, webp</div>
+          </div>
+          <button type="button" class="stv-upload-btn" id="script-images-btn">Upload</button>
+        </div>
+
+        <input type="file" id="script-images-input" accept=".png,.jpg,.jpeg,.webp,image/*" multiple style="display:none">
+
+        <!-- Thumbnails of all uploaded images -->
+        <div class="stv-images-grid" id="script-images-grid"></div>
+      </div>
+    </div>
+
+    <!-- Dynamic options per feature -->
+    <div id="feature-options"></div>
+
+    <!-- Branding / Logo replacement (shown for discover-clips) -->
+    <div id="branding-section" style="display:none">
+      <div class="branding-header" id="branding-toggle">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        Branding &amp; Watermark Removal
+      </div>
+      <div id="branding-body" style="display:none">
+        <label class="branding-label">Your logo
+          <div class="logo-upload-row">
+            <button type="button" id="logo-upload-btn" class="action-link" style="font-size:12px">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              Upload logo
+            </button>
+            <span id="logo-file-name" class="logo-file-name"></span>
+            <input type="file" id="logo-file-input" accept=".png,.jpg,.jpeg,.webp,image/*" style="display:none">
+          </div>
+        </label>
+        <label class="branding-label">Logo position
+          <select id="logo-position">
+            <option value="top-right">Top Right</option>
+            <option value="top-left">Top Left</option>
+            <option value="bottom-right">Bottom Right</option>
+            <option value="bottom-left">Bottom Left</option>
+            <option value="top-center">Top Center</option>
+            <option value="bottom-center">Bottom Center</option>
+          </select>
+        </label>
+        <label class="branding-label">Logo width (px, optional)
+          <input type="number" id="logo-width" placeholder="auto" min="20" max="800">
+        </label>
+        <div class="remove-regions-wrap">
+          <div style="display:flex;align-items:center;justify-content:space-between">
+            <span class="branding-label" style="margin:0">Watermarks to remove</span>
+            <button type="button" id="add-region-btn" class="action-link" style="font-size:11px">+ Add region</button>
+          </div>
+          <div id="remove-regions-list"></div>
+        </div>
+      </div>
+    </div>
+
+    <button id="feature-cta-btn" class="cta-btn"></button>
+  </div>
+</div>
+
+<!-- ── Result modal ─────────────────────────────────────── -->
+<div class="feature-modal" id="result-modal">
+  <div class="feature-modal-content" style="max-width:640px">
+    <button class="feature-modal-close" id="result-modal-close">&times;</button>
+    <h2 class="feature-modal-title" id="result-modal-title">Processing Complete</h2>
+    <video id="result-video" controls style="width:100%;border-radius:var(--radius-sm);margin:16px 0;background:#000"></video>
+    <div style="display:flex;gap:12px">
+      <a id="result-download" class="cta-btn" style="text-align:center;text-decoration:none;flex:1" download>Download</a>
+      <button class="cta-btn" style="flex:1;background:var(--bg-input);color:var(--text-primary)" onclick="document.getElementById('result-modal').classList.remove('active')">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── Social connections modal ─────────────────────────── -->
+<div class="social-modal" id="social-modal">
+  <div class="social-modal-content">
+    <button class="feature-modal-close" id="social-modal-close">&times;</button>
+    <h2 class="feature-modal-title">Social account connections</h2>
+
+    <!-- Platform filter dropdown -->
+    <div class="social-filter" id="social-filter">
+      <button class="social-filter-btn" id="social-filter-btn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+        <span id="social-filter-label">All platforms</span>
+        <svg class="social-filter-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="social-dropdown" id="social-dropdown">
+        <div class="social-dropdown-item active" data-platform="all">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+          All platforms
+        </div>
+        <div class="social-dropdown-item" data-platform="youtube">
+          <span class="platform-icon" style="background:#FF0000">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="white"><path d="M23.5 6.2a3.02 3.02 0 00-2.12-2.14C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.38.56A3.02 3.02 0 00.5 6.2 31.7 31.7 0 000 12a31.7 31.7 0 00.5 5.8 3.02 3.02 0 002.12 2.14c1.88.56 9.38.56 9.38.56s7.5 0 9.38-.56a3.02 3.02 0 002.12-2.14A31.7 31.7 0 0024 12a31.7 31.7 0 00-.5-5.8zM9.55 15.5V8.5l6.27 3.5-6.27 3.5z"/></svg>
+          </span>
+          YouTube
+        </div>
+        <div class="social-dropdown-item" data-platform="tiktok">
+          <span class="platform-icon" style="background:#000;border:1px solid #333">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="white"><path d="M19.3 5.7a5.3 5.3 0 01-3.5-1.3A5.3 5.3 0 0114.5.9h-3.8v14.4a3.15 3.15 0 01-3.2 3.2 3.15 3.15 0 01-3.2-3.2 3.15 3.15 0 013.2-3.2c.3 0 .7.1 1 .2V8.4c-.3 0-.7-.1-1-.1A7 7 0 00.5 15.3a7 7 0 007 7 7 7 0 007-7V8.8a9.1 9.1 0 005.3 1.7V6.7a5.5 5.5 0 01-.5 0v-1z"/></svg>
+          </span>
+          TikTok
+        </div>
+        <div class="social-dropdown-item" data-platform="instagram">
+          <span class="platform-icon" style="background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="white"><rect x="2" y="2" width="20" height="20" rx="5" fill="none" stroke="white" stroke-width="2"/><circle cx="12" cy="12" r="5" fill="none" stroke="white" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.5" fill="white"/></svg>
+          </span>
+          Instagram Business
+        </div>
+        <div class="social-dropdown-item" data-platform="facebook">
+          <span class="platform-icon" style="background:#1877F2">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="white"><path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.41 0 12.07c0 6.02 4.39 11.01 10.13 11.93v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.79-4.7 4.53-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.95.93-1.95 1.89v2.26h3.33l-.53 3.49h-2.8v8.44C19.61 23.08 24 18.09 24 12.07z"/></svg>
+          </span>
+          Facebook Page
+        </div>
+        <div class="social-dropdown-item" data-platform="linkedin">
+          <span class="platform-icon" style="background:#0A66C2">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="white"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 110-4.12 2.06 2.06 0 010 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+          </span>
+          LinkedIn
+        </div>
+        <div class="social-dropdown-item" data-platform="x">
+          <span class="platform-icon" style="background:#000;border:1px solid #333">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="white"><path d="M18.24 2.25h3.55l-7.76 8.87L23.52 21.75h-7.15l-5.6-7.32-6.41 7.32H.81l8.3-9.49L.48 2.25h7.33l5.06 6.69 5.37-6.69zm-1.25 17.52h1.97L7.08 4.26H4.97l12.02 15.51z"/></svg>
+          </span>
+          X
+        </div>
+      </div>
+    </div>
+
+    <!-- Connected accounts list -->
+    <div class="social-accounts-list" id="social-accounts-list">
+      <div class="social-empty" id="social-empty">
+        <svg width="48" height="48" fill="none" stroke="var(--text-muted)" stroke-width="1.5" viewBox="0 0 24 24"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg>
+        <p>No accounts connected</p>
+        <p style="font-size:12px;color:var(--text-muted)">Connect your social accounts to publish clips directly</p>
+      </div>
+    </div>
+
+    <!-- Add account button -->
+    <button class="social-add-btn" id="social-add-btn">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      Add account
+    </button>
+  </div>
+</div>
+
+<!-- ── Add account modal — platform picker ──────────────── -->
+<div class="social-modal" id="add-account-modal">
+  <div class="social-modal-content" style="max-width:560px">
+    <button class="feature-modal-close" id="add-account-close">&times;</button>
+
+    <!-- Step 1: Platform grid -->
+    <div id="add-step-pick">
+      <h2 class="feature-modal-title">Add social accounts</h2>
+      <div class="platform-grid">
+        <div class="platform-card" data-platform="youtube">
+          <span class="platform-card-icon" style="background:#FF0000">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="white"><path d="M23.5 6.2a3.02 3.02 0 00-2.12-2.14C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.38.56A3.02 3.02 0 00.5 6.2 31.7 31.7 0 000 12a31.7 31.7 0 00.5 5.8 3.02 3.02 0 002.12 2.14c1.88.56 9.38.56 9.38.56s7.5 0 9.38-.56a3.02 3.02 0 002.12-2.14A31.7 31.7 0 0024 12a31.7 31.7 0 00-.5-5.8zM9.55 15.5V8.5l6.27 3.5-6.27 3.5z"/></svg>
+          </span>
+          <span class="platform-card-name">YouTube</span>
+          <span class="platform-card-sub">Channel</span>
+        </div>
+        <div class="platform-card" data-platform="tiktok">
+          <span class="platform-card-icon" style="background:#000;border:1px solid #444">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="white"><path d="M19.3 5.7a5.3 5.3 0 01-3.5-1.3A5.3 5.3 0 0114.5.9h-3.8v14.4a3.15 3.15 0 01-3.2 3.2 3.15 3.15 0 01-3.2-3.2 3.15 3.15 0 013.2-3.2c.3 0 .7.1 1 .2V8.4c-.3 0-.7-.1-1-.1A7 7 0 00.5 15.3a7 7 0 007 7 7 7 0 007-7V8.8a9.1 9.1 0 005.3 1.7V6.7a5.5 5.5 0 01-.5 0v-1z"/></svg>
+          </span>
+          <span class="platform-card-name">TikTok</span>
+          <span class="platform-card-sub">Feed or Inbox</span>
+        </div>
+        <div class="platform-card" data-platform="linkedin">
+          <span class="platform-card-icon" style="background:#0A66C2">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="white"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 110-4.12 2.06 2.06 0 010 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+          </span>
+          <span class="platform-card-name">LinkedIn</span>
+          <span class="platform-card-sub">Personal page or profile</span>
+        </div>
+        <div class="platform-card" data-platform="facebook">
+          <span class="platform-card-icon" style="background:#1877F2">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="white"><path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.41 0 12.07c0 6.02 4.39 11.01 10.13 11.93v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.79-4.7 4.53-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.95.93-1.95 1.89v2.26h3.33l-.53 3.49h-2.8v8.44C19.61 23.08 24 18.09 24 12.07z"/></svg>
+          </span>
+          <span class="platform-card-name">Facebook</span>
+          <span class="platform-card-sub">Page</span>
+        </div>
+        <div class="platform-card" data-platform="instagram">
+          <span class="platform-card-icon" style="background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="white"><rect x="2" y="2" width="20" height="20" rx="5" fill="none" stroke="white" stroke-width="2"/><circle cx="12" cy="12" r="5" fill="none" stroke="white" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.5" fill="white"/></svg>
+          </span>
+          <span class="platform-card-name">Instagram</span>
+          <span class="platform-card-sub">Business or creator</span>
+        </div>
+        <div class="platform-card" data-platform="x">
+          <span class="platform-card-icon" style="background:#000;border:1px solid #444">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M18.24 2.25h3.55l-7.76 8.87L23.52 21.75h-7.15l-5.6-7.32-6.41 7.32H.81l8.3-9.49L.48 2.25h7.33l5.06 6.69 5.37-6.69zm-1.25 17.52h1.97L7.08 4.26H4.97l12.02 15.51z"/></svg>
+          </span>
+          <span class="platform-card-badge">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="#FFB020"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          </span>
+          <span class="platform-card-name">X</span>
+          <span class="platform-card-sub">Profile</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 2: Login form for selected platform -->
+    <div id="add-step-login" style="display:none">
+      <div class="login-back" id="login-back">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+        Back
+      </div>
+      <div class="login-header">
+        <span class="platform-card-icon" id="login-platform-icon" style="width:48px;height:48px"></span>
+        <h2 class="feature-modal-title" id="login-platform-title" style="margin-top:12px"></h2>
+        <p class="feature-modal-desc" id="login-platform-sub"></p>
+      </div>
+      <div class="add-account-form">
+        <label class="social-form-label">
+          Account name
+          <input id="add-account-name" type="text" class="social-form-input" placeholder="My Channel">
+        </label>
+        <label class="social-form-label">
+          Handle (optional)
+          <input id="add-account-handle" type="text" class="social-form-input" placeholder="@myhandle">
+        </label>
+      </div>
+      <button class="cta-btn" id="add-account-submit" style="margin-top:20px">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:inline;vertical-align:-3px;margin-right:6px"><path d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+        Sign in &amp; connect
+      </button>
+    </div>
+  </div>
+</div>
+
+<script src="/static/js/app.js?v=8"></script>
+</body>
+</html>

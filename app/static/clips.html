@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Discovered Clips — AI Video Gen</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+  <link rel="stylesheet" href="/static/css/clips.css">
+</head>
+<body>
+
+<!-- ── Sidebar ──────────────────────────────────────────── -->
+<nav class="sidebar">
+  <div class="logo">A</div>
+  <div class="sidebar-icon" title="Dashboard" onclick="window.location.href='/'">
+    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+  </div>
+  <div class="sidebar-icon active" title="Clips">
+    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/></svg>
+  </div>
+  <div class="sidebar-spacer"></div>
+</nav>
+
+<!-- ── Main ─────────────────────────────────────────────── -->
+<div class="main">
+
+  <!-- Header -->
+  <header class="clips-header">
+    <div class="clips-header-left">
+      <button id="back-btn" title="Back to dashboard">&larr;</button>
+      <div>
+        <div style="display:flex;align-items:center;gap:8px">
+          <button class="view-toggle active" data-view="grid" title="Grid view">
+            <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><rect x="1" y="1" width="6" height="6" rx="1"/><rect x="9" y="1" width="6" height="6" rx="1"/><rect x="1" y="9" width="6" height="6" rx="1"/><rect x="9" y="9" width="6" height="6" rx="1"/></svg>
+          </button>
+          <button class="view-toggle" data-view="list" title="List view">
+            <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><rect x="1" y="2" width="14" height="3" rx="1"/><rect x="1" y="7" width="14" height="3" rx="1"/><rect x="1" y="12" width="14" height="3" rx="1"/></svg>
+          </button>
+          <span style="font-size:13px;color:var(--text-secondary);margin-left:8px">Original clips</span>
+        </div>
+        <span class="clip-count-badge">Original clips (<span id="clip-count">0</span>)</span>
+      </div>
+    </div>
+    <div class="clips-header-right">
+      <button class="topbar-btn">Select</button>
+      <button class="topbar-btn">Filter</button>
+    </div>
+  </header>
+
+  <!-- Clips grid -->
+  <div class="clips-grid" id="clips-grid">
+    <p style="color:var(--text-muted);grid-column:1/-1;text-align:center;padding:60px">
+      Loading clips...
+    </p>
+  </div>
+
+  <!-- Clip detail (hidden until clicked) -->
+  <div id="clip-detail"></div>
+
+</div>
+
+<script src="/static/js/clips.js"></script>
+</body>
+</html>
